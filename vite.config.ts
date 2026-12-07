@@ -19,26 +19,34 @@ const detailPages = ['projects', 'experience'].flatMap((dir) =>
     .filter((file) => file.endsWith('.md'))
     .map((file) => ({
       path: `/work/${file.replace(/\.md$/, '')}`,
-      source: `src/content/${dir}/${file}`,
+      sources: [`src/content/${dir}/${file}`],
     })),
 )
 const detailPaths = detailPages.map((page) => page.path)
 
 const SITE_URL = 'https://firhan.id'
 
+// Each page lists its template plus the content data it renders, so editing an
+// experience or project entry also moves that page's <lastmod>.
 const sitemapPages = [
-  { path: '/', source: 'src/pages/Home.vue' },
-  { path: '/about', source: 'src/pages/About.vue' },
-  { path: '/work', source: 'src/pages/Work.vue' },
+  {
+    path: '/',
+    sources: ['src/pages/Home.vue', 'src/content/experience.ts', 'src/content/projects.ts'],
+  },
+  { path: '/about', sources: ['src/pages/About.vue', 'src/content/experience.ts'] },
+  {
+    path: '/work',
+    sources: ['src/pages/Work.vue', 'src/content/experience.ts', 'src/content/projects.ts'],
+  },
   ...detailPages,
   // /writing is noindex until it has content, so it stays out of the sitemap.
 ]
 
-// <lastmod> is the last-commit date of the page's source file.
-function lastModified(file: string) {
+// <lastmod> is the date of the newest commit touching any of the page's sources.
+function lastModified(files: string[]) {
   const fallback = new Date().toISOString().slice(0, 10)
   try {
-    return execSync(`git log -1 --format=%cs -- ${file}`, { encoding: 'utf8' }).trim() || fallback
+    return execSync(`git log -1 --format=%cs -- ${files.join(' ')}`, { encoding: 'utf8' }).trim() || fallback
   } catch {
     return fallback
   }
@@ -47,8 +55,8 @@ function lastModified(file: string) {
 function buildSitemap() {
   const urls = sitemapPages
     .map(
-      ({ path, source }) =>
-        `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${lastModified(source)}</lastmod>\n  </url>`,
+      ({ path, sources }) =>
+        `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${lastModified(sources)}</lastmod>\n  </url>`,
     )
     .join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
