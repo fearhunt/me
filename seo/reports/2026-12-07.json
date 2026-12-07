@@ -1,0 +1,106 @@
+{
+  "site": "firhan.id",
+  "url": "https://firhan.id",
+  "date": "2026-12-07",
+  "lighthouse": {
+    "mobile": {
+      "scores": {
+        "performance": 99,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcp": 1041.028,
+      "lcp": 1586.029,
+      "tbt": 134,
+      "cls": 0,
+      "ttfb": 90,
+      "failing": [
+        "color-contrast",
+        "bf-cache",
+        "image-delivery-insight",
+        "network-dependency-tree-insight"
+      ]
+    },
+    "desktop": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcp": 402.553,
+      "lcp": 402.553,
+      "tbt": 0,
+      "cls": 0.045,
+      "ttfb": 96,
+      "failing": [
+        "color-contrast",
+        "bf-cache",
+        "image-delivery-insight",
+        "network-dependency-tree-insight"
+      ]
+    }
+  },
+  "headers": {
+    "hsts": true,
+    "encoding": "gzip",
+    "cacheControl": "no-cache",
+    "xContentTypeOptions": true,
+    "refetchMs": 105
+  },
+  "pages": [
+    {
+      "url": "https://firhan.id/",
+      "status": 200,
+      "title": "Firhan Mahdi Ramadhani — Product Engineer",
+      "description": "Firhan Mahdi Ramadhani is a product engineer from Yogyakarta, Indonesia, working across product definition, frontend, full-stack, and infrastructure.",
+      "issues": []
+    },
+    {
+      "url": "https://firhan.id/about",
+      "status": 200,
+      "title": "About — Firhan Mahdi Ramadhani",
+      "description": "Background on Firhan Mahdi Ramadhani — how he got into product engineering, how he works, and what he's exploring now.",
+      "issues": []
+    },
+    {
+      "url": "https://firhan.id/work",
+      "status": 200,
+      "title": "Work — Firhan Mahdi Ramadhani",
+      "description": "A record of Firhan Mahdi Ramadhani's professional experience and personal projects — frontend, full-stack, and mobile work.",
+      "issues": []
+    }
+  ],
+  "gsc": {
+    "status": "ok",
+    "property": "sc-domain:firhan.id",
+    "startDate": "2026-11-06",
+    "endDate": "2026-12-04",
+    "totals": {
+      "clicks": 1,
+      "impressions": 12,
+      "ctr": 8.33,
+      "position": 5
+    },
+    "topQueries": [],
+    "topPages": [
+      {
+        "key": "https://firhan.id/",
+        "clicks": 1,
+        "impressions": 9,
+        "ctr": 11.11,
+        "position": 4.9
+      },
+      {
+        "key": "https://firhan.id/cv/firhan-ramadhani-cv.pdf?v=c48e9e10",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 5
+      }
+    ],
+    "lowCtr": [],
+    "nearPage1": []
+  }
+}

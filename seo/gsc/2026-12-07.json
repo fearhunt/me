@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "property": "sc-domain:firhan.id",
+  "startDate": "2026-11-06",
+  "endDate": "2026-12-04",
+  "totals": {
+    "clicks": 1,
+    "impressions": 12,
+    "ctr": 8.33,
+    "position": 5
+  },
+  "queries": [],
+  "pages": [
+    {
+      "key": "https://firhan.id/",
+      "clicks": 1,
+      "impressions": 9,
+      "ctr": 11.11,
+      "position": 4.9
+    },
+    {
+      "key": "https://firhan.id/cv/firhan-ramadhani-cv.pdf?v=c48e9e10",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 5
+    }
+  ]
+}
